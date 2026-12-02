@@ -247,10 +247,8 @@ async function sha256(bytes: Uint8Array): Promise<Uint8Array> {
 // So it runs them here, on the real bytes, and the badge is the AND of them.
 //
 // §7.1 (registration) and §7.2 (authentication) of the W3C WebAuthn spec list
-// more steps than these — notably token-binding, extension-output, and
-// attestation-trust validation. Those are called out in the note the UI prints;
-// what is here is every check that is meaningful for a demo with no server and
-// `attestation: 'none'`.
+// further checks. This top-level classroom origin illustrates a subset and leaves
+// out embedded-origin policy, extension processing and registration trust policy.
 // =====================================================================
 interface ClientData {
   type?: string;
@@ -289,8 +287,8 @@ function checkClientData(
     label: 'Challenge match',
     pass: challengeOk,
     detail: challengeOk
-      ? 'The signed challenge is byte-for-byte the random one this page just generated.'
-      : 'The signed challenge is not the one this page issued — a replay would land here.',
+      ? 'The challenge in clientDataJSON matches the random value this page just generated.'
+      : 'The challenge in clientDataJSON differs from the value this page issued.',
   });
 
   const originOk = client.origin === expectedOrigin;
@@ -299,7 +297,7 @@ function checkClientData(
     pass: originOk,
     detail: originOk
       ? `Origin ${String(client.origin)} matches this page's origin.`
-      : `Origin ${String(client.origin)} != expected ${expectedOrigin} — this is the check that blocks phishing.`,
+      : `Origin ${String(client.origin)} != expected ${expectedOrigin} — this check enforces the page’s allowed origin.`,
   });
 
   return checks;
@@ -630,6 +628,7 @@ export async function mountLiveDemo(host: HTMLElement, rpId: string, rpName: str
 
   registerBtn.addEventListener('click', () => {
     void (async () => {
+      const restoreFocus = document.activeElement === registerBtn;
       registerBtn.disabled = true;
       out.setAttribute('aria-busy', 'true');
       try {
@@ -642,6 +641,7 @@ export async function mountLiveDemo(host: HTMLElement, rpId: string, rpName: str
       } finally {
         out.removeAttribute('aria-busy');
         registerBtn.disabled = false;
+        if (restoreFocus && document.activeElement === document.body) registerBtn.focus();
       }
     })();
   });
@@ -649,6 +649,7 @@ export async function mountLiveDemo(host: HTMLElement, rpId: string, rpName: str
   authenticateBtn.addEventListener('click', () => {
     void (async () => {
       if (!registered) return;
+      const restoreFocus = document.activeElement === authenticateBtn;
       authenticateBtn.disabled = true;
       out.setAttribute('aria-busy', 'true');
       try {
@@ -659,6 +660,7 @@ export async function mountLiveDemo(host: HTMLElement, rpId: string, rpName: str
       } finally {
         out.removeAttribute('aria-busy');
         authenticateBtn.disabled = false;
+        if (restoreFocus && document.activeElement === document.body) authenticateBtn.focus();
       }
     })();
   });
@@ -754,7 +756,7 @@ function renderLiveRegistration(out: HTMLElement, r: LiveRegistration): void {
     Object.assign(document.createElement('p'), {
       className: 'signed-bytes-note',
       textContent:
-        'These values come from the real browser response. AT must be 1 on registration (the public key is included). BE/BS describe backup eligibility and current backup state; BE=0/BS=1 is rejected. These flags alone do not establish an assurance level. This demo requests attestation: \'none\', so it does not — and cannot — validate an attestation statement or the authenticator model.',
+        'These values come from the real browser response. AT must be 1 on registration (the public key is included). BE/BS describe backup eligibility and current backup state; BE=0/BS=1 is rejected. These flags alone do not establish an assurance level. This demo requests attestation: \'none\', and omits attestation statement verification and authenticator trust policy.',
     }),
   );
   // Add an eyebrow title.
@@ -810,7 +812,7 @@ function renderLiveAssertion(out: HTMLElement, r: LiveRegistration, a: LiveAsser
   const note = document.createElement('p');
   note.className = 'signed-bytes-note';
   note.textContent =
-    'The browser returns the signature in ASN.1 DER. SubtleCrypto.verify expects raw r∥s, so the demo converts it. The verification step uses the public key extracted from registration — the same property the simulator demonstrates above, now on real bytes. Not run here: token-binding, extension-output, and attestation-trust validation, which W3C WebAuthn §7.2 also lists.';
+    'The browser returns the signature in ASN.1 DER. SubtleCrypto.verify expects raw r∥s, so the demo converts it. The verification step uses the public key extracted from registration — the same property the simulator demonstrates above, now on real bytes. This top-level same-origin teaching checker omits crossOrigin and topOrigin policy and extension-output processing (WebAuthn Level 3 §7.2). Attestation trust policy belongs to registration (§7.1).';
   wrap.append(
     eyebrowPara,
     dl,

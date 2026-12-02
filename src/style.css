@@ -357,6 +357,11 @@ button.secondary {
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
+#register-out .math-table,
+#login-out .math-table {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .math-table th {
   color: var(--accent);
   font-family: var(--mono);

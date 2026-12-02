@@ -226,7 +226,7 @@ function renderHero(state: DemoState): HTMLElement {
     el('p', {
       class: 'cl-hero-why-text',
       text:
-        'Passwords are shared secrets a fake login page can capture and replay. A passkey signs the origin the browser actually saw, so a credential stolen on a phishing site is worthless anywhere else — killing the most common account-takeover attack.',
+        'A fake login page can collect a password. A passkey is scoped to an RP ID. The browser checks whether the origin is eligible to request it, and the server checks the signed RP ID hash and the reported origin.',
     }),
   ]);
 
@@ -250,7 +250,7 @@ function renderCeremonyDiagram(): HTMLElement {
     ]),
     el('p', {
       text:
-        'The authenticator holds the private key; the server holds only its public counterpart. To log in, it signs a packet of bytes that includes the origin the browser actually saw. The server, holding only the matching public key, verifies the signature and re-checks every field. Change anything about those bytes — origin, counter, challenge — and the signature stops verifying. That is the entire anti-phishing property.',
+        'The authenticator holds the private key; the server holds only its public counterpart. To log in, it signs a packet of bytes that includes the origin the browser actually saw. The server, holding only the matching public key, verifies the signature and re-checks every field. Change anything about those bytes — origin, counter, challenge — and the signature stops verifying. The signature binds these fields. The relying party still checks the RP ID hash and allowed origin, and the browser enforces RP ID eligibility.',
     }),
   );
 
@@ -346,6 +346,7 @@ function renderRegister(state: DemoState): HTMLElement {
   const button = el('button', { type: 'button', text: 'Create passkey' });
   button.addEventListener('click', () => {
     void (async () => {
+      const restoreFocus = document.activeElement === button;
       button.disabled = true;
       out.setAttribute('aria-busy', 'true');
       try {
@@ -362,6 +363,7 @@ function renderRegister(state: DemoState): HTMLElement {
       } finally {
         out.removeAttribute('aria-busy');
         button.disabled = false;
+        if (restoreFocus && document.activeElement === document.body) button.focus();
       }
     })();
   });
@@ -448,6 +450,7 @@ function renderLogin(state: DemoState): HTMLElement {
         renderChecksError(out, 'Register a passkey first.');
         return;
       }
+      const restoreFocus = document.activeElement === button;
       button.disabled = true;
       out.setAttribute('aria-busy', 'true');
       try {
@@ -478,6 +481,7 @@ function renderLogin(state: DemoState): HTMLElement {
       } finally {
         out.removeAttribute('aria-busy');
         button.disabled = false;
+        if (restoreFocus && document.activeElement === document.body) button.focus();
       }
     })();
   });
@@ -1193,7 +1197,7 @@ function renderPhishingExplainer(): HTMLElement {
     ]),
     el('p', {
       text:
-        'A passkey login has four properties working together. Even one of them stops the common phishing attack — they reinforce each other.',
+        'These properties work together. Browser RP ID eligibility and relying-party origin policy protect different parts of the ceremony.',
     }),
   );
 

@@ -409,6 +409,7 @@ describe("the AAGUID card describes attestation: 'none' as Level 3 defines it", 
     expect(card).toBeDefined();
     expect(card!.why).toContain('Level 3');
     expect(card!.why).toContain('empty CBOR map');
+    expect(card!.why).toContain('A self-attestation may be returned instead');
     expect(card!.why).toContain('calls it zero only when it is');
     expect(card!.why).not.toMatch(/client zeroes the AAGUID/);
   });

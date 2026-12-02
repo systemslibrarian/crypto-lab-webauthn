@@ -13,7 +13,7 @@ export const CEREMONY_STEPS: CeremonyStep[] = [
     phase: 'Registration',
     ordinal: 1,
     actor: 'Server (Relying Party)',
-    action: 'Generates a one-time random challenge and asks the browser to create a passkey for its origin.',
+    action: 'Generates a one-time random challenge and asks the browser to create a passkey for its eligible RP ID.',
   },
   {
     phase: 'Registration',
@@ -59,7 +59,7 @@ export const WHY_PHISHING_FAILS: PhishingCard[] = [
   },
   {
     title: 'Credentials are bound to one RP',
-    body: 'A passkey for example.com only exists for example.com. The authenticator refuses to use it for evil.com — there is nothing to misdirect to a fake site.',
+    body: 'A passkey is scoped to a relying party ID (RP ID). The browser checks whether the calling origin may request that RP ID. The authenticator uses the scoped credential and includes the RP ID hash in signed authenticator data. The server checks that hash and compares the browser-reported origin with its policy.',
   },
   {
     title: 'No shared secret to steal',
@@ -86,7 +86,7 @@ export const PASSWORD_VS_PASSKEY: ComparisonRow[] = [
   {
     property: 'Phishability',
     password: 'Phishable — any look-alike page can collect it.',
-    passkey: 'Origin-bound — the signed origin makes look-alike sites fail verification.',
+    passkey: 'RP-ID scoped. Browser RP ID eligibility, the signed RP ID hash and the server’s allowed-origin policy work together.',
   },
   {
     property: 'Server breach impact',
@@ -96,7 +96,7 @@ export const PASSWORD_VS_PASSKEY: ComparisonRow[] = [
   {
     property: 'Reuse across sites',
     password: 'Often reused — one breach compromises many sites.',
-    passkey: 'One distinct keypair per site, generated automatically.',
+    passkey: 'A fresh keypair per registered credential, scoped to the RP ID.',
   },
   {
     property: 'What the user does',
@@ -157,9 +157,9 @@ export const PRODUCTION_GAPS: ProductionGap[] = [
     what:
       'Modern browsers can surface passkeys directly inside the username field of a normal login form using mediation: \'conditional\'. No "Sign in with passkey" button needed.',
     why:
-      'This is a browser API behavior — it cannot be simulated from JavaScript pretending to be an authenticator. The live-demo section at the bottom of the page uses the real API.',
+      'Conditional autofill is browser behavior. The live exercise uses the real WebAuthn API from a button and does not offer conditional autofill.',
     doRealLibraries:
-      'A single PublicKeyCredentialRequestOptions object with mediation: \'conditional\' on the get() call.',
+      'Pass { publicKey: requestOptions, mediation: \'conditional\' } to navigator.credentials.get(). The mediation option belongs to the outer request.',
   },
   {
     title: 'CBOR / COSE encoding and hardware attestation',
@@ -175,7 +175,7 @@ export const PRODUCTION_GAPS: ProductionGap[] = [
     what:
       'Each authenticator family ships with a 128-bit Authenticator Attestation GUID — for example, distinguishing a YubiKey 5 NFC from Windows Hello. RPs that enforce hardware policies (e.g., FIDO-certified only) gate on AAGUID.',
     why:
-      'The AAGUID is not in the attestation statement — it sits in the attested credential data inside authData (W3C WebAuthn §6.5.1), which is why the live section at the bottom of this page can read it after decoding the CBOR attestationObject, while the JSON simulator above cannot. Note also that this page requests attestation: \'none\'. Under WebAuthn Level 3 (§5.1.3) that makes the client set the format to "none" and the attestation statement to an empty CBOR map, and nothing more: the live panel prints whatever AAGUID authData carried and calls it zero only when it is. Replacing the AAGUID with 16 zero bytes was the Level 2 rule for \'none\'; Level 3 dropped that step. Either way the value is unattested, and identifying a model you can trust needs an attestation conveyance the demo does not request.',
+      'The AAGUID is not in the attestation statement — it sits in the attested credential data inside authData (W3C WebAuthn §6.5.1), which is why the live section at the bottom of this page can read it after decoding the CBOR attestationObject, while the JSON simulator above cannot. Note also that this page requests attestation: \'none\'. In WebAuthn Level 3 (§5.1.3 and AttestationConveyancePreference), the client replaces identifying attestation with the none format and an empty CBOR map. A self-attestation may be returned instead. In both cases independent authenticator provenance is absent: the live panel prints whatever AAGUID authData carried and calls it zero only when it is. Replacing the AAGUID with 16 zero bytes was the Level 2 rule for \'none\'; Level 3 dropped that step. Either way the value is unattested, and identifying a model you can trust needs an attestation conveyance the demo does not request.',
     doRealLibraries:
       'The FIDO Metadata Service (MDS3) maps AAGUIDs → vendor / model / certification level.',
   },

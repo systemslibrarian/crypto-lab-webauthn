@@ -17,5 +17,29 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-21",
     "note": "The hash standard for the relying-party identifier and client-data hashes."
+  },
+  {
+    "label": "COSE key representation",
+    "citation": "J. Schaad. CBOR Object Signing and Encryption (COSE): Structures and Process. RFC 9052, RFC Editor, 2022.",
+    "doi": "10.17487/RFC9052",
+    "note": "Defines the CBOR key-map representation read by the real-passkey panel. WebAuthn defines its own assertion signing input; it does not use a COSE_Sign message here.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21"
+  },
+  {
+    "label": "COSE ES256 and EC2 profile",
+    "citation": "J. Schaad. CBOR Object Signing and Encryption (COSE): Initial Algorithms. RFC 9053, RFC Editor, 2022.",
+    "doi": "10.17487/RFC9053",
+    "note": "Defines the ES256 identifier and EC2/P-256 key profile used by the real-passkey panel. The RFC Editor status page lists subsequent updates.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21"
+  },
+  {
+    "label": "ECDSA signature standard",
+    "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.186-5",
+    "note": "The ECDSA specification behind the browser’s P-256 signing and verification operations. The official publication page also provides potential updates.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21"
   }
 ]

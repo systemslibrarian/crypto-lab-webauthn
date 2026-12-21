@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:28:15.363226+00:00",
+  "checkedUtc": "2026-12-21T23:06:01.794872+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -17,6 +17,57 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.17487/RFC9052",
+      "citation": "J. Schaad. CBOR Object Signing and Encryption (COSE): Structures and Process. RFC 9052, RFC Editor, 2022.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9052",
+      "crossrefDoi": "10.17487/rfc9052",
+      "title": "CBOR Object Signing and Encryption (COSE): Structures and Process",
+      "authors": [
+        "J. Schaad"
+      ],
+      "year": 2022,
+      "publisher": "RFC Editor",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9052",
+      "catalogId": null,
+      "catalogIdentityStatus": "Not verified in the current Master Catalog. No exact DOI match in the local November 26 snapshot; no identity inferred.",
+      "checkedUtc": "2026-12-21T23:06:01.794329+00:00",
+      "editionNote": "August 2022 Internet Standard, updated by RFC 9338. Cited for key representation; no countersignature implementation is claimed."
+    },
+    {
+      "doi": "10.17487/RFC9053",
+      "citation": "J. Schaad. CBOR Object Signing and Encryption (COSE): Initial Algorithms. RFC 9053, RFC Editor, 2022.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9053",
+      "crossrefDoi": "10.17487/rfc9053",
+      "title": "CBOR Object Signing and Encryption (COSE): Initial Algorithms",
+      "authors": [
+        "J. Schaad"
+      ],
+      "year": 2022,
+      "publisher": "RFC Editor",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9053",
+      "catalogId": null,
+      "catalogIdentityStatus": "Not verified in the current Master Catalog. No exact DOI match in the local November 26 snapshot; no identity inferred.",
+      "checkedUtc": "2026-12-21T23:06:01.794658+00:00",
+      "editionNote": "August 2022 Informational RFC, updated by RFC 9864. Cited for the existing ES256/EC2 profile, not as the latest algorithm registry."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.186-5",
+      "citation": "National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+      "crossrefDoi": "10.6028/nist.fips.186-5",
+      "title": "Digital Signature Standard (DSS)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.186-5",
+      "catalogId": null,
+      "catalogIdentityStatus": "Not verified in the current Master Catalog. No exact DOI match in the local November 26 snapshot; no identity inferred.",
+      "checkedUtc": "2026-12-21T23:06:01.794865+00:00",
+      "editionNote": "February 3, 2023 final edition. NIST page carries a December 18, 2026 potential-updates notice; bibliography does not claim FIPS validation."
     }
   ],
   "otherReferences": [
@@ -42,5 +93,6 @@
       "date": "2026-08-25",
       "catalogRowAtCheck": 44028
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant standards for existing secure implementation panels; preserve existing citations and all application logic."
 }

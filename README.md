@@ -92,6 +92,9 @@ The account-recovery exercise separates passkey revocation, session logout, reco
 
 - **WebAuthn Level 3.** Tim Cappalli, Akshay Kumar, Emil Lundberg, Matthew Miller, Pascoe, Nina Satragno (eds.). Web Authentication: An API for accessing Public Key Credentials Level 3. W3C Recommendation, 25 August 2026. [W3C Recommendation](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/). The browser API and relying-party ceremony specification, including registration and assertion verification.
 - **SHA-256.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash standard for the relying-party identifier and client-data hashes.
+- **COSE key representation.** J. Schaad. CBOR Object Signing and Encryption (COSE): Structures and Process. RFC 9052, RFC Editor, 2022. [doi:10.17487/RFC9052](https://doi.org/10.17487/RFC9052). Defines the CBOR key-map representation read by the real-passkey panel. WebAuthn defines its own assertion signing input; it does not use a COSE_Sign message here.
+- **COSE ES256 and EC2 profile.** J. Schaad. CBOR Object Signing and Encryption (COSE): Initial Algorithms. RFC 9053, RFC Editor, 2022. [doi:10.17487/RFC9053](https://doi.org/10.17487/RFC9053). Defines the ES256 identifier and EC2/P-256 key profile used by the real-passkey panel. The RFC Editor status page lists subsequent updates.
+- **ECDSA signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The ECDSA specification behind the browser’s P-256 signing and verification operations. The official publication page also provides potential updates.
 
 <!-- END GENERATED FURTHER READING -->
 

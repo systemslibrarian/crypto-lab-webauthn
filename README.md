@@ -85,3 +85,14 @@ The real-response path checks the allowed BE/BS combinations during registration
 ### Synthetic account recovery
 
 The account-recovery exercise separates passkey revocation, session logout, recovery-route removal and password reset. Each action changes fictional state only; a trusted passkey remains available. Retained inventory evidence and attempted intruder re-entry make incomplete remediation visible. This is an explicitly invented policy, not provider guidance. Inspired by [Daffalla et al., USENIX Security 2026](https://www.usenix.org/conference/usenixsecurity26/presentation/daffalla), a 31-participant qualitative study; no universal rates are inferred. Unit and browser tests cover remaining access and complete remediation.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **WebAuthn Level 3.** Tim Cappalli, Akshay Kumar, Emil Lundberg, Matthew Miller, Pascoe, Nina Satragno (eds.). Web Authentication: An API for accessing Public Key Credentials Level 3. W3C Recommendation, 25 August 2026. [W3C Recommendation](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/). The browser API and relying-party ceremony specification, including registration and assertion verification.
+- **SHA-256.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash standard for the relying-party identifier and client-data hashes.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

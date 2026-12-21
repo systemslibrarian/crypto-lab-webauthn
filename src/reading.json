@@ -1,0 +1,21 @@
+[
+  {
+    "label": "WebAuthn Level 3",
+    "citation": "Tim Cappalli, Akshay Kumar, Emil Lundberg, Matthew Miller, Pascoe, Nina Satragno (eds.). Web Authentication: An API for accessing Public Key Credentials Level 3. W3C Recommendation, 25 August 2026.",
+    "doi": null,
+    "catalogId": "CL18995",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://www.w3.org/TR/2026/REC-webauthn-3-20260825/",
+    "linkLabel": "W3C Recommendation",
+    "noDoiReason": "The dated W3C Recommendation has no DOI displayed; the version-specific official URL is retained.",
+    "note": "The browser API and relying-party ceremony specification, including registration and assertion verification."
+  },
+  {
+    "label": "SHA-256",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash standard for the relying-party identifier and client-data hashes."
+  }
+]

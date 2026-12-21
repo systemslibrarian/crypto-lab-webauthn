@@ -1,0 +1,46 @@
+{
+  "checkedUtc": "2026-12-21T12:28:15.363226+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ],
+  "otherReferences": [
+    {
+      "label": "WebAuthn Level 3",
+      "citation": "Tim Cappalli, Akshay Kumar, Emil Lundberg, Matthew Miller, Pascoe, Nina Satragno (eds.). Web Authentication: An API for accessing Public Key Credentials Level 3. W3C Recommendation, 25 August 2026.",
+      "doi": null,
+      "catalogId": "CL18995",
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://www.w3.org/TR/2026/REC-webauthn-3-20260825/",
+      "linkLabel": "W3C Recommendation",
+      "noDoiReason": "The dated W3C Recommendation has no DOI displayed; the version-specific official URL is retained.",
+      "note": "The browser API and relying-party ceremony specification, including registration and assertion verification.",
+      "title": "Web Authentication: An API for accessing Public Key Credentials Level 3",
+      "editors": [
+        "Tim Cappalli",
+        "Akshay Kumar",
+        "Emil Lundberg",
+        "Matthew Miller",
+        "Pascoe",
+        "Nina Satragno"
+      ],
+      "date": "2026-08-25",
+      "catalogRowAtCheck": 44028
+    }
+  ]
+}

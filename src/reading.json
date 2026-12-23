@@ -11,6 +11,22 @@
     "note": "The browser API and relying-party ceremony specification, including registration and assertion verification."
   },
   {
+    "label": "Original security-key paper",
+    "citation": "Juan Lang, Alexei Czeskis, Dirk Balfanz, Marius Schilder, Sampath Srinivas. Security Keys: Practical Cryptographic Second Factors for the Modern Web. Financial Cryptography and Data Security, Springer LNCS, 2017, pp. 422–440.",
+    "doi": "10.1007/978-3-662-54970-4_25",
+    "catalogId": "CL28252",
+    "checkedUtc": "2026-12-23",
+    "note": "Presents security keys, hardware tokens designed as practical cryptographic second factors for web login; hardware security keys such as YubiKeys use the ceremony this lab models as a second factor."
+  },
+  {
+    "label": "FIDO2 deployments under compromised clients",
+    "citation": "Dhruv Kuchhal, Muhammad Saad, Adam Oest, Frank Li. Evaluating the Security Posture of Real-World FIDO2 Deployments. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2023, pp. 2381–2395.",
+    "doi": "10.1145/3576915.3623063",
+    "catalogId": "CL10375",
+    "checkedUtc": "2026-12-23",
+    "note": "Systematizes the threats to FIDO2 deployments when client-side components are not benign, as with malware, and measures the server-side and client-side posture of deployments across the Tranco Top 1K websites, finding weak configurations and mitigations with critical shortcomings or minimal adoption. This lab’s origin check relies on the origin that the browser records in clientDataJSON."
+  },
+  {
     "label": "SHA-256",
     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
     "doi": "10.6028/NIST.FIPS.180-4",
@@ -41,5 +57,13 @@
     "note": "The ECDSA specification behind the browser’s P-256 signing and verification operations. The official publication page also provides potential updates.",
     "catalogId": null,
     "checkedUtc": "2026-12-21"
+  },
+  {
+    "label": "Side-channel cloning of a security key",
+    "citation": "Thomas Roche. EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way). IEEE Symposium on Security and Privacy (S&P), 2025, pp. 4026–4043.",
+    "doi": "10.1109/sp61157.2025.00219",
+    "catalogId": "CL9377",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows how an attacker with physical access can obtain the private credential that the Cloned authenticator attack assumes: a non-constant-time modular inversion in Infineon’s ECDSA library lets a few minutes of local electromagnetic measurements extract the secret key of a YubiKey 5 and create a clone of the FIDO device."
   }
 ]

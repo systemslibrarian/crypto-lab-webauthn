@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-21T23:06:01.794872+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged. Research-paper records that carry metadataSource were added on 23 December 2026 after a check of each DOI against OpenAlex.",
   "records": [
     {
       "catalogId": "CL18621",
@@ -68,6 +68,59 @@
       "catalogIdentityStatus": "Not verified in the current Master Catalog. No exact DOI match in the local November 26 snapshot; no identity inferred.",
       "checkedUtc": "2026-12-21T23:06:01.794865+00:00",
       "editionNote": "February 3, 2023 final edition. NIST page carries a December 18, 2026 potential-updates notice; bibliography does not claim FIPS validation."
+    },
+    {
+      "doi": "10.1007/978-3-662-54970-4_25",
+      "title": "Security Keys: Practical Cryptographic Second Factors for the Modern Web",
+      "authors": [
+        "Juan Lang",
+        "Alexei Czeskis",
+        "Dirk Balfanz",
+        "Marius Schilder",
+        "Sampath Srinivas"
+      ],
+      "year": 2017,
+      "venue": "Financial Cryptography and Data Security (Lecture Notes in Computer Science)",
+      "publisher": "Springer Science+Business Media",
+      "pages": "422-440",
+      "catalogId": "CL28252",
+      "citation": "Juan Lang, Alexei Czeskis, Dirk Balfanz, Marius Schilder, Sampath Srinivas. Security Keys: Practical Cryptographic Second Factors for the Modern Web. Financial Cryptography and Data Security, Springer LNCS, 2017, pp. 422–440.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-54970-4_25",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/3576915.3623063",
+      "title": "Evaluating the Security Posture of Real-World FIDO2 Deployments",
+      "authors": [
+        "Dhruv Kuchhal",
+        "Muhammad Saad",
+        "Adam Oest",
+        "Frank Li"
+      ],
+      "year": 2023,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "2381-2395",
+      "catalogId": "CL10375",
+      "citation": "Dhruv Kuchhal, Muhammad Saad, Adam Oest, Frank Li. Evaluating the Security Posture of Real-World FIDO2 Deployments. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2023, pp. 2381–2395.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3576915.3623063",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp61157.2025.00219",
+      "title": "EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way)",
+      "authors": [
+        "Thomas Roche"
+      ],
+      "year": 2025,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "publisher": "IEEE Computer Society",
+      "pages": "4026-4043",
+      "catalogId": "CL9377",
+      "citation": "Thomas Roche. EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way). IEEE Symposium on Security and Privacy (S&P), 2025, pp. 4026–4043.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp61157.2025.00219",
+      "catalogNote": "The Master Catalog row gives the year 2024 (the preprint year) and writes the title with a colon after EUCLEAK; its DOI and venue are this 2025 IEEE S&P version, whose OpenAlex title and year are recorded here.",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "otherReferences": [

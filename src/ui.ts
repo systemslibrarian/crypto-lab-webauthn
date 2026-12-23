@@ -1,4 +1,5 @@
 import { renderRecovery } from './recovery';
+import { renderExhibitStrip, trackExhibitStrip } from './strip';
 // ui.ts — renders the WebAuthn passkey demo. All crypto is delegated to engine.ts.
 import {
   Authenticator,
@@ -17,8 +18,6 @@ import {
   PASSWORD_VS_PASSKEY,
   REAL_WORLD,
   PRODUCTION_GAPS,
-  SCRIPTURE_TEXT,
-  SCRIPTURE_CITATION,
 } from './data';
 
 // Tiny DOM helper in the sibling-demo style.
@@ -118,7 +117,8 @@ export function mountApp(root: HTMLDivElement): void {
     renderProductionGaps(),
     renderLiveDemo(),
   );
-  root.append(hero, main, renderFooter());
+  root.append(hero, renderExhibitStrip(), main);
+  trackExhibitStrip();
 }
 
 // =====================================================================
@@ -1189,7 +1189,7 @@ async function runDemandUpFail(state: DemoState, out: HTMLElement, btn: HTMLButt
 // Why phishing fails / comparison
 // =====================================================================
 function renderPhishingExplainer(): HTMLElement {
-  const section = el('section', { class: 'lab-section', 'aria-labelledby': 'why-h' });
+  const section = el('section', { class: 'lab-section', id: 'why-phishing-fails', 'aria-labelledby': 'why-h' });
   section.append(
     el('div', { class: 'section-heading-row' }, [
       el('h2', { id: 'why-h', text: 'Why phishing fails' }),
@@ -1244,7 +1244,7 @@ function renderPhishingExplainer(): HTMLElement {
 }
 
 function renderCeremonyTable(): HTMLElement {
-  const section = el('section', { class: 'lab-section', 'aria-labelledby': 'ceremony-h' });
+  const section = el('section', { class: 'lab-section', id: 'ceremony-steps', 'aria-labelledby': 'ceremony-h' });
   section.append(
     el('div', { class: 'section-heading-row' }, [
       el('h2', { id: 'ceremony-h', text: 'The ceremony at a glance' }),
@@ -1284,7 +1284,7 @@ function renderCeremonyTable(): HTMLElement {
 // In the real world
 // =====================================================================
 function renderRealWorld(): HTMLElement {
-  const section = el('section', { class: 'lab-section', 'aria-labelledby': 'real-h' });
+  const section = el('section', { class: 'lab-section', id: 'real-world', 'aria-labelledby': 'real-h' });
   section.append(
     el('div', { class: 'section-heading-row' }, [
       el('h2', { id: 'real-h', text: 'In the real world' }),
@@ -1306,28 +1306,4 @@ function renderRealWorld(): HTMLElement {
   }
   section.append(grid);
   return section;
-}
-
-// =====================================================================
-// Footer — scripture (Part D)
-// =====================================================================
-function renderFooter(): HTMLElement {
-  const footer = el('footer', { class: 'scripture-footer', role: 'contentinfo' });
-  footer.append(
-    el('p', { class: 'footer-related' }, [
-      'Related demos: ',
-      el('a', { href: 'https://systemslibrarian.github.io/crypto-lab-ssh-handshake/', text: 'crypto-lab-ssh-handshake' }),
-      ' · ',
-      el('a', { href: 'https://systemslibrarian.github.io/crypto-lab-opaque-gate/', text: 'crypto-lab-opaque-gate' }),
-      ' · ',
-      el('a', { href: 'https://systemslibrarian.github.io/crypto-lab-kerberos/', text: 'crypto-lab-kerberos' }),
-      ' · ',
-      el('a', { href: 'https://systemslibrarian.github.io/crypto-lab-pki-chain/', text: 'crypto-lab-pki-chain' }),
-      ' · ',
-      el('a', { href: 'https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/', text: 'crypto-lab-ecdsa-forge' }),
-    ]),
-    el('p', { text: SCRIPTURE_TEXT }),
-    el('cite', { text: `— ${SCRIPTURE_CITATION}` }),
-  );
-  return footer;
 }

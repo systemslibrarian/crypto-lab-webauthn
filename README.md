@@ -64,20 +64,6 @@ The live suite also calls the actual `getLiveAssertion()` orchestrator through a
 
 The build (`npm run build`), a WCAG A/AA accessibility gate (`npm run test:a11y`, axe-core, configured dark desktop/380px states), and a real-browser end-to-end walkthrough (`npm run test:e2e`) round out the checks.
 
-## Related Demos
-
-- [crypto-lab-ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) — public-key authentication with Ed25519 and trust-on-first-use.
-- [crypto-lab-opaque-gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) — password-authenticated key exchange that also keeps no server-side secret.
-- [crypto-lab-kerberos](https://systemslibrarian.github.io/crypto-lab-kerberos/) — a deployed authentication protocol and the attacks against it.
-- [crypto-lab-pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — X.509 certificates and the trust chain behind web identity.
-- [crypto-lab-ecdsa-forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — the ECDSA P-256 signatures that WebAuthn assertions rely on.
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## WebAuthn Level 3 backup-state consistency
 
 The real-response path checks the allowed BE/BS combinations during registration and assertion verification, following the [25 August 2026 W3C Recommendation](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/) (§7.1 step 17, §7.2 step 18). BE=0/BS=1 is rejected even when the assertion’s ECDSA signature verifies. Rejected responses do not replace an accepted credential or advance its counter/backup state. BE=1 permits legitimate BS transitions; this demo does not apply a backup-based business policy or infer an assurance level from these flags. It remains a teaching verifier without attestation validation.
@@ -90,6 +76,8 @@ The account-recovery exercise separates passkey revocation, session logout, reco
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **WebAuthn Level 3.** Tim Cappalli, Akshay Kumar, Emil Lundberg, Matthew Miller, Pascoe, Nina Satragno (eds.). Web Authentication: An API for accessing Public Key Credentials Level 3. W3C Recommendation, 25 August 2026. [W3C Recommendation](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/). The browser API and relying-party ceremony specification, including registration and assertion verification.
 - **SHA-256.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash standard for the relying-party identifier and client-data hashes.
 - **COSE key representation.** J. Schaad. CBOR Object Signing and Encryption (COSE): Structures and Process. RFC 9052, RFC Editor, 2022. [doi:10.17487/RFC9052](https://doi.org/10.17487/RFC9052). Defines the CBOR key-map representation read by the real-passkey panel. WebAuthn defines its own assertion signing input; it does not use a COSE_Sign message here.
@@ -99,3 +87,21 @@ The account-recovery exercise separates passkey revocation, session logout, reco
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
+- [OPAQUE Gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/)
+- [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/)
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

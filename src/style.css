@@ -13,6 +13,8 @@
   --panel-strong: #232850;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
+  /* Cell lines of the exhibit strip: 5.0:1 on the page, 4.3:1 on a cell, 3.8:1 on a hovered cell. */
+  --control-border: #7c82ad;
 
   --ink-strong: #f5f5ff;
   --ink: #d8dbf0;
@@ -53,6 +55,7 @@
   --panel-strong: #f1f1fa;
   --line: rgba(20, 23, 60, 0.08);
   --line-strong: rgba(20, 23, 60, 0.16);
+  --control-border: #6c719a;
 
   --ink-strong: #14143c;
   --ink: #2a2c5b;
@@ -96,10 +99,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-#app {
+/* One content column for the lab (#app: hero, exhibit strip and <main>) and the end of the
+   page after it: Further reading, Related demos and the verse share its edges. */
+.page-column {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 32px 24px 0;
 }
 
 /* ---------- Accessibility utilities ---------- */
@@ -412,39 +417,9 @@ pre {
   color: var(--ink-strong);
 }
 
-/* ---------- Footer (scripture) ---------- */
-.scripture-footer {
-  margin-top: 48px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  color: var(--ink-soft);
-  font-style: italic;
-  font-size: 14px;
-}
-.scripture-footer cite {
-  font-style: normal;
-  color: var(--ink);
-}
-.footer-related {
-  font-style: normal;
-}
-/* Inline text links: color-only differentiation fails link-in-text-block, and
-   the browser default anchor blue also under-contrasts the dark footer bg. Use
-   the demo's own accent (>=4.5:1 in both themes) and keep a persistent
-   underline so the links are distinguishable without relying on color. */
-.footer-related a {
-  color: var(--accent-2);
-  text-decoration: underline;
-}
-.footer-related a:hover,
-.footer-related a:focus-visible {
-  color: var(--ink-strong);
-}
-
 @media (max-width: 600px) {
-  #app {
-    padding: 22px 16px 48px;
+  .page-column {
+    padding: 22px 16px 0;
   }
   .hero-panel {
     padding: 26px 22px 22px;
@@ -455,19 +430,97 @@ pre {
   }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+/* ---------- Exhibit strip ---------- */
+/* A numbered jump menu to the twelve sections, after the hero. Each cell draws its own top and
+   left border and the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0 32px; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; min-width: 0; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0 solid var(--strip-line);
+  border-top-width: 1px;
+  border-left-width: 1px;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
   background: var(--panel);
   color: var(--ink-strong);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
   overflow-wrap: anywhere;
+  cursor: pointer;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
+/* Painted from data-num: the accessibility gate allows no digits in the text of an aria-hidden element. */
+.exhibit-strip-num::before { content: attr(data-num); }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Forced colours paint a transparent border, which would underline every cell. */
+@media (forced-colors: active) {
+  .exhibit-strip-item { border-bottom-color: Canvas; }
+  .exhibit-strip-item[aria-current="true"] { border-bottom-color: Highlight; }
+}
+/* A strip link lands its section just under the sticky top bar. */
+.lab-section[id] { scroll-margin-top: 5rem; }
+
+/* ---------- The end of the page: Further reading, Related demos, the verse ---------- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; color: var(--ink-strong); font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--ink-soft); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-soft); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

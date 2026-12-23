@@ -198,7 +198,3 @@ export const PRODUCTION_GAPS: ProductionGap[] = [
       'Free if you use the real browser API (Path C below). The simulator cannot reproduce it because Bluetooth and OS UI are out of scope.',
   },
 ];
-
-export const SCRIPTURE_TEXT =
-  '“So whether you eat or drink or whatever you do, do it all for the glory of God.”';
-export const SCRIPTURE_CITATION = '1 Corinthians 10:31';

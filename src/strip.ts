@@ -1,5 +1,5 @@
 /**
- * The exhibit strip: a numbered jump menu to every section of <main>, in page order.
+ * The exhibit strip: a numbered jump menu to every section of <main> and to the Challenge, in page order.
  * The number is painted by CSS from data-num, inside an aria-hidden span, so each link is
  * named by its title alone and no words sit in an aria-hidden subtree.
  */
@@ -16,6 +16,7 @@ export const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
   { id: 'real-world', title: 'In the real world' },
   { id: 'production-gaps', title: 'What this teaching demo does not show' },
   { id: 'live-demo', title: 'Try it with a real passkey' },
+  { id: 'challenge', title: 'Challenge' },
 ];
 
 export function renderExhibitStrip(): HTMLElement {

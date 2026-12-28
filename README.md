@@ -23,6 +23,29 @@ The page is built around a single register-then-authenticate flow followed by fo
 
 Below the simulator, **Try it with a real passkey** calls the actual `navigator.credentials.create` / `.get`. It decodes the CBOR `attestationObject`, parses the binary `authData`, converts the COSE EC2 key to a JWK, converts the ASN.1 DER signature to raw `r‖s`, and then re-runs the same relying-party checks the simulator teaches — ceremony type, challenge, origin, RP ID hash, credential ID, ECDSA signature, and the UP flag — printing each one with its own pass/fail. The verdict badge is the AND of those checks, not the signature alone. The demo requests `attestation: 'none'`. Under [WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/) §5.1.3, the none format has an empty statement, and self-attestation may be returned instead. Neither establishes independent authenticator provenance. The panel prints the AAGUID it received. Two zero counters provide no counter evidence. The top-level same-origin demo omits embedded-origin policy and extension-output processing (§7.2) and registration attestation trust policy (§7.1).
 
+## Challenge: Which Check Stops It?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-webauthn/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+
+| The program receives | It must return |
+| --- | --- |
+| the expected origin and RP ID, the counts of the server, the real passkey and the copy, and eight login attempts in order | a list of eight words: `accepted`, `refused`, `challenge`, `origin`, `signature` or `counter` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plays the attempts in order: the simulated authenticator really signs, and the simulated server runs its checks and remembers the last count that it accepted.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It follows the counts of both devices and does the checks in the order of the server. |
+| The starter, which answers `accepted` for everything | none | No word is right more than three times in a game. |
+| A program that ignores the counts | none | In every game the counter check stops at least one attempt. |
+| The best fixed list of words | fewer than 1 in 1,000 | At least five of the six words appear. In 12,386 games, the most common list came five times. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about the teaching server of this page, which rejects every count that does not go up. The standard leaves that decision to each server.
+
+The rules of the game are in `src/challenge/which-check.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `webauthn-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python's standard library has no signatures, so the kit has a small Schnorr signature of its own. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## What Can Go Wrong
 
 - Skipping the origin or RP ID check defeats phishing resistance — a look-alike origin must be rejected, which is the whole point of WebAuthn.
@@ -63,6 +86,13 @@ A second suite (`test/live.test.ts`) covers the real-WebAuthn path in `src/live.
 The live suite also calls the actual `getLiveAssertion()` orchestrator through a controlled credential-provider stub with genuinely signed ECDSA wire bytes. Rejected challenge/origin/type/RP-hash/credential-ID/signature/UP or malformed-client-data checks leave the stored counter unchanged, so a rejected high count cannot poison a later valid assertion. Equal/decreasing counts stay rejected, all-zero unsupported counters remain explicitly unavailable for clone detection, and truncated/cancelled/null responses preserve state. Counter persistence happens only after complete acceptance, following [WebAuthn assertion verification state-update ordering](https://www.w3.org/TR/webauthn-3/#sctn-verifying-assertion). These are reproducible fixtures, not hardware/passkey-ceremony or attestation-trust verification.
 
 The build (`npm run build`), a WCAG A/AA accessibility gate (`npm run test:a11y`, axe-core, configured dark desktop/380px states), and a real-browser end-to-end walkthrough (`npm run test:e2e`) round out the checks.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## WebAuthn Level 3 backup-state consistency
 

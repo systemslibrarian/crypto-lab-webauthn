@@ -2,6 +2,7 @@ import './style.css';
 import './extra.css';
 import { mountApp } from './ui';
 import { mountLiveDemo } from './live';
+import { mountWebauthnChallenge } from './student-challenge';
 
 const THEME_KEY = 'crypto-lab-theme';
 
@@ -42,6 +43,7 @@ function boot(): void {
     throw new Error('#app root not found');
   }
   mountApp(root);
+  mountWebauthnChallenge(document.getElementById('challenge')!);
   wireThemeToggle();
 
   // The ceremony/attack logic that this file used to `selfTest()` on every page

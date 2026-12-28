@@ -285,8 +285,9 @@ body {
   border-radius: var(--radius);
 }
 
-/* ---------- Generic button ---------- */
-button {
+/* ---------- Generic button ----------
+   The Challenge panel brings its own buttons, so these rules leave it out. */
+button:not(:where(#challenge *)) {
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 700;
@@ -301,29 +302,29 @@ button {
   cursor: pointer;
   transition: filter 0.15s ease, transform 0.05s ease;
 }
-[data-theme='light'] button {
+[data-theme='light'] button:not(:where(#challenge *)) {
   color: #ffffff;
 }
-button:hover {
+button:hover:not(:where(#challenge *)) {
   filter: brightness(1.08);
 }
-button:active {
+button:active:not(:where(#challenge *)) {
   transform: translateY(1px);
 }
-button:disabled {
+button:disabled:not(:where(#challenge *)) {
   opacity: 0.5;
   cursor: not-allowed;
 }
-button:focus-visible {
+button:focus-visible:not(:where(#challenge *)) {
   outline: 2px solid var(--accent-2);
   outline-offset: 2px;
 }
-button.secondary {
+button.secondary:not(:where(#challenge *)) {
   background: var(--panel-strong);
   color: var(--ink-strong);
   border-color: var(--line-strong);
 }
-[data-theme='light'] button.secondary {
+[data-theme='light'] button.secondary:not(:where(#challenge *)) {
   color: var(--ink-strong);
 }
 
@@ -447,6 +448,8 @@ pre {
   overflow: hidden;
 }
 .exhibit-strip > ol > li { display: flex; min-width: 0; }
+/* The 13th cell has the last row for itself, in six columns and in two. */
+.exhibit-strip > ol > li:last-child { grid-column: 1 / -1; }
 .exhibit-strip-item {
   display: flex;
   flex: 1 1 auto;
@@ -489,6 +492,46 @@ pre {
 }
 /* A strip link lands its section just under the sticky top bar. */
 .lab-section[id] { scroll-margin-top: 5rem; }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1.25rem 0 0; border: 1px solid var(--accent); background: var(--panel); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #cbb0ff;
+  --student-accent-ink: #0d1024;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--panel-strong);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-strong);
+  --student-surface-3: #2d3365;
+  --student-border: var(--control-border);
+  --student-border-strong: #969cc4;
+  --student-text: var(--ink);
+  --student-text-dim: #b9bddb;
+  --student-text-muted: var(--ink-soft);
+  --student-neutral: var(--ink-soft);
+  --student-neutral-bg: var(--panel-strong);
+  --student-ok: var(--pass-ink);
+  --student-ok-bg: #123428;
+  --student-ok-ink: var(--ink);
+  --student-warning: var(--warning-ink);
+  --student-warning-bg: #382812;
+  --student-alarm: var(--fail-ink);
+  --student-alarm-bg: #3d1a2a;
+  --student-alarm-ink: var(--ink);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
 
 /* ---------- The end of the page: Further reading, Related demos, the verse ---------- */
 #further-reading,

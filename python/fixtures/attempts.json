@@ -1,0 +1,320 @@
+{
+ "about": "Login attempts with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "cases": [
+  {
+   "why": "The four attacks of the lab, after one normal login: phishing, replay, wrong relying party and a copy with an old count.",
+   "info": {
+    "expected_origin": "https://example.com",
+    "expected_rp_id": "example.com",
+    "original_count": 0,
+    "server_count": 0,
+    "copy_count": 0,
+    "attempts": [
+     {
+      "attempt": 1,
+      "action": "sign",
+      "server_challenge": 1,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 2,
+      "action": "sign",
+      "server_challenge": 2,
+      "device": "original",
+      "origin": "https://examp1e-login.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 3,
+      "action": "replay",
+      "server_challenge": 3,
+      "of_attempt": 1
+     },
+     {
+      "attempt": 4,
+      "action": "sign",
+      "server_challenge": 4,
+      "device": "original",
+      "origin": "https://evil.com",
+      "rp_id": "evil.com"
+     },
+     {
+      "attempt": 5,
+      "action": "sign",
+      "server_challenge": 5,
+      "device": "copy",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     }
+    ]
+   },
+   "answers": [
+    "accepted",
+    "origin",
+    "challenge",
+    "refused",
+    "counter"
+   ]
+  },
+  {
+   "why": "A copy that is ahead is accepted. After that the real passkey is the one that the counter check stops, until its own count is higher.",
+   "info": {
+    "expected_origin": "https://example.com",
+    "expected_rp_id": "example.com",
+    "original_count": 3,
+    "server_count": 3,
+    "copy_count": 4,
+    "attempts": [
+     {
+      "attempt": 1,
+      "action": "sign",
+      "server_challenge": 1,
+      "device": "copy",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 2,
+      "action": "sign",
+      "server_challenge": 2,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 3,
+      "action": "sign",
+      "server_challenge": 3,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 4,
+      "action": "sign",
+      "server_challenge": 4,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     }
+    ]
+   },
+   "answers": [
+    "accepted",
+    "counter",
+    "counter",
+    "accepted"
+   ]
+  },
+  {
+   "why": "The server gives challenge 1 again. The replay passes the challenge check, and only the counter stops it.",
+   "info": {
+    "expected_origin": "https://example.com",
+    "expected_rp_id": "example.com",
+    "original_count": 5,
+    "server_count": 5,
+    "copy_count": 0,
+    "attempts": [
+     {
+      "attempt": 1,
+      "action": "sign",
+      "server_challenge": 1,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 2,
+      "action": "replay",
+      "server_challenge": 1,
+      "of_attempt": 1
+     },
+     {
+      "attempt": 3,
+      "action": "replay",
+      "server_challenge": 2,
+      "of_attempt": 1
+     }
+    ]
+   },
+   "answers": [
+    "accepted",
+    "counter",
+    "challenge"
+   ]
+  },
+  {
+   "why": "The attacker writes the new challenge into the copied login. The signature check stops it. If the copied login came from a phishing site, the origin check stops it first.",
+   "info": {
+    "expected_origin": "https://example.com",
+    "expected_rp_id": "example.com",
+    "original_count": 2,
+    "server_count": 2,
+    "copy_count": 0,
+    "attempts": [
+     {
+      "attempt": 1,
+      "action": "sign",
+      "server_challenge": 1,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 2,
+      "action": "replay_edited",
+      "server_challenge": 2,
+      "of_attempt": 1
+     },
+     {
+      "attempt": 3,
+      "action": "sign",
+      "server_challenge": 3,
+      "device": "original",
+      "origin": "https://examp1e-login.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 4,
+      "action": "replay_edited",
+      "server_challenge": 4,
+      "of_attempt": 3
+     },
+     {
+      "attempt": 5,
+      "action": "replay",
+      "server_challenge": 3,
+      "of_attempt": 3
+     }
+    ]
+   },
+   "answers": [
+    "accepted",
+    "signature",
+    "origin",
+    "origin",
+    "origin"
+   ]
+  },
+  {
+   "why": "The origin must be exactly the same: another scheme and a subdomain both fail. The rejected logins still raised the count of the passkey, so the next login has count 5.",
+   "info": {
+    "expected_origin": "https://example.com",
+    "expected_rp_id": "example.com",
+    "original_count": 2,
+    "server_count": 2,
+    "copy_count": 3,
+    "attempts": [
+     {
+      "attempt": 1,
+      "action": "sign",
+      "server_challenge": 1,
+      "device": "original",
+      "origin": "http://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 2,
+      "action": "sign",
+      "server_challenge": 2,
+      "device": "original",
+      "origin": "https://login.example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 3,
+      "action": "sign",
+      "server_challenge": 3,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 4,
+      "action": "sign",
+      "server_challenge": 4,
+      "device": "copy",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 5,
+      "action": "sign",
+      "server_challenge": 5,
+      "device": "copy",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 6,
+      "action": "sign",
+      "server_challenge": 6,
+      "device": "copy",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     }
+    ]
+   },
+   "answers": [
+    "origin",
+    "origin",
+    "accepted",
+    "counter",
+    "counter",
+    "accepted"
+   ]
+  },
+  {
+   "why": "A refused request signs nothing, so it does not raise the count. The copy signs count 4 and is accepted first. The passkey then also signs count 4 and is stopped.",
+   "info": {
+    "expected_origin": "https://example.com",
+    "expected_rp_id": "example.com",
+    "original_count": 3,
+    "server_count": 3,
+    "copy_count": 3,
+    "attempts": [
+     {
+      "attempt": 1,
+      "action": "sign",
+      "server_challenge": 1,
+      "device": "original",
+      "origin": "https://evil.com",
+      "rp_id": "evil.com"
+     },
+     {
+      "attempt": 2,
+      "action": "sign",
+      "server_challenge": 2,
+      "device": "copy",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 3,
+      "action": "sign",
+      "server_challenge": 3,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     },
+     {
+      "attempt": 4,
+      "action": "sign",
+      "server_challenge": 4,
+      "device": "original",
+      "origin": "https://example.com",
+      "rp_id": "example.com"
+     }
+    ]
+   },
+   "answers": [
+    "refused",
+    "accepted",
+    "counter",
+    "accepted"
+   ]
+  }
+ ]
+}

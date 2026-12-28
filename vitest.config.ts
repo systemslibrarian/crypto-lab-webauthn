@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config';
 // suite (e2e/) are driven separately and must NOT be collected here.
 export default defineConfig({
   test: {
-    include: ['test/**/*.test.ts'],
+    include: ['test/**/*.test.ts', 'src/**/*.test.ts'],
     exclude: ['e2e/**', 'tests/**', 'node_modules/**', 'dist/**'],
     environment: 'node',
   },

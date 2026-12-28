@@ -593,11 +593,12 @@ function renderResultBlock(
   }
   wrap.append(list);
 
-  wrap.append(renderSignedBytesPanel(assertion, meta.origin));
+  const signatureOk = result.checks.every((c) => c.pass || !c.label.startsWith('Signature'));
+  wrap.append(renderSignedBytesPanel(assertion, meta.origin, signatureOk));
   return wrap;
 }
 
-function renderSignedBytesPanel(assertion: Assertion, expectedOrigin: string): HTMLElement {
+function renderSignedBytesPanel(assertion: Assertion, expectedOrigin: string, signatureOk: boolean): HTMLElement {
   // `aria-label` is PROHIBITED on a role-less <div> and is silently discarded,
   // so this panel shipped with no accessible name at all — and axe files that
   // under `incomplete` (aria-prohibited-attr), never under `violations`, which
@@ -606,11 +607,11 @@ function renderSignedBytesPanel(assertion: Assertion, expectedOrigin: string): H
   const panel = el('div', {
     class: 'signed-bytes',
     role: 'group',
-    'aria-label': 'Real bytes the authenticator signed',
+    'aria-label': signatureOk ? 'Real bytes the authenticator signed' : 'Bytes the server received',
   });
   panel.append(
     el('p', { class: 'signed-bytes-title' }, [
-      el('span', { class: 'signed-bytes-eyebrow', text: 'What the authenticator actually signed' }),
+      el('span', { class: 'signed-bytes-eyebrow', text: signatureOk ? 'What the authenticator actually signed' : 'What the server received, changed after signing' }),
     ]),
   );
 
@@ -641,7 +642,9 @@ function renderSignedBytesPanel(assertion: Assertion, expectedOrigin: string): H
   panel.append(dl);
 
   panel.append(
-    el('p', { class: 'signed-bytes-note', text: 'These are the real bytes. The signature ties them all together — change one character of clientDataJSON or one bit of the signature and ECDSA verification fails.' }),
+    el('p', { class: 'signed-bytes-note', text: signatureOk
+      ? 'These are the real bytes. The signature ties them all together — change one character of clientDataJSON or one bit of the signature and ECDSA verification fails.'
+      : 'These are not the bytes that the authenticator made. Something changed after it signed, so ECDSA verification fails.' }),
   );
   return panel;
 }
@@ -968,6 +971,9 @@ function renderTamperPanel(state: DemoState): HTMLElement {
   return section;
 }
 
+// Both of these send the baseline's count again, and the server accepted it once already.
+const COUNTER_NOTE = 'The Counter check fails too, because the server already accepted this count at the baseline login.';
+
 type TamperKind = 'flip-sig' | 'forge-origin' | 'bump-counter';
 
 function flipFirstBit(b64s: string): string {
@@ -991,13 +997,13 @@ async function runTamper(state: DemoState, out: HTMLElement, btn: HTMLButtonElem
     if (kind === 'flip-sig') {
       tampered.signatureB64 = flipFirstBit(baseline.assertion.signatureB64);
       label = 'Signature: 1 bit flipped';
-      note = 'Flipped one bit of the base64-decoded signature. ECDSA refuses to verify — even a single-bit change is detected. This is the "real crypto" property: the signature is not a checksum that ignores noise.';
+      note = 'Flipped one bit of the base64-decoded signature. ECDSA refuses to verify — even a single-bit change is detected. This is the "real crypto" property: the signature is not a checksum that ignores noise. ' + COUNTER_NOTE;
     } else if (kind === 'forge-origin') {
       const client = JSON.parse(baseline.assertion.clientDataJSON) as { type: string; challenge: string; origin: string };
       client.origin = ORIGIN_PHISH;
       tampered.clientDataJSON = JSON.stringify(client);
       label = 'clientDataJSON: origin forged';
-      note = `Rewrote the origin field in clientDataJSON to ${ORIGIN_PHISH} after the authenticator signed it. The Origin check fails AND the Signature check fails: the signed bytes contain the SHA-256 hash of the whole clientDataJSON with the real origin, so a changed origin fails both.`;
+      note = `Rewrote the origin field in clientDataJSON to ${ORIGIN_PHISH} after the authenticator signed it. The Origin check fails AND the Signature check fails: the signed bytes contain the SHA-256 hash of the whole clientDataJSON with the real origin, so a changed origin fails both. ${COUNTER_NOTE}`;
     } else {
       // bump-counter: modify authData (which is what's signed) to have a new count
       const parts = baseline.assertion.authData.split('|');

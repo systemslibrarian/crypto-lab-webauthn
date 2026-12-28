@@ -600,6 +600,7 @@ export async function driveAllStates(page: Page, theme: string, size: string): P
     await page.locator('#tamper').getByRole('button', { name: button }).click();
     await expect(page.locator('#tamper-out .compare-grid')).toBeVisible();
     await expect(page.locator('#tamper-out')).toContainText(expected);
+    await expect(page.locator('#tamper-out')).toContainText('What the server received, changed after signing');
     await expect(page.locator('#tamper-out .check-row--fail-spotlight')).toBeVisible();
     await scan(page, at(`tamper: ${button}`));
   }

@@ -56,7 +56,7 @@ export function mountWebauthnChallenge(panel: HTMLElement): void {
         'Make a table with the count of the real passkey, the count of the copy and the last accepted count after every attempt. Write down your eight words.',
         'Finish the program and compare your measured success with your prediction.',
         'Change the solution so that a login by the copy always gives "counter". Find an attempt that it gets wrong and explain it with your table.',
-        'Suppose that every passkey always reports the count 0. Say which attacks the server can still stop and which one it cannot.',
+        'Suppose that every passkey always reports the count 0. Say which attacks the server can still stop and which it cannot.',
       ],
       handIn: 'Hand in your program, your table, the exported results and your answers to the last two steps.',
     },

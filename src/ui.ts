@@ -133,7 +133,7 @@ function renderProductionGaps(): HTMLElement {
     ]),
     el('p', {
       text:
-        'A production WebAuthn relying party does more than verify a signature against five context fields. The six items below are the standard "gold-standard rubric" — what this page deliberately models, what the simulator extends (Path B, the discoverable / UV controls in the Log-in section), and what only the real browser API can give you (Path C, at the bottom of the page).',
+        'A production WebAuthn relying party does more than verify a signature against five context fields. The six items below are the standard "gold-standard rubric" — what this page deliberately models, what the simulator extends (Path B, the section "Discoverable credentials and User Verification"), and what only the real browser API can give you (Path C, at the bottom of the page).',
     }),
   );
 
@@ -997,7 +997,7 @@ async function runTamper(state: DemoState, out: HTMLElement, btn: HTMLButtonElem
       client.origin = ORIGIN_PHISH;
       tampered.clientDataJSON = JSON.stringify(client);
       label = 'clientDataJSON: origin forged';
-      note = `Rewrote the origin field in clientDataJSON to ${ORIGIN_PHISH} after the authenticator signed it. The Origin check fails AND the Signature check fails: the signed bytes contained the real origin's hash, so changing it invalidates both.`;
+      note = `Rewrote the origin field in clientDataJSON to ${ORIGIN_PHISH} after the authenticator signed it. The Origin check fails AND the Signature check fails: the signed bytes contain the SHA-256 hash of the whole clientDataJSON with the real origin, so a changed origin fails both.`;
     } else {
       // bump-counter: modify authData (which is what's signed) to have a new count
       const parts = baseline.assertion.authData.split('|');
@@ -1044,7 +1044,7 @@ function renderDiscoverableUV(state: DemoState): HTMLElement {
     ]),
     el('p', {
       text:
-        'Real WebAuthn authData carries a flags byte. Two bits matter most: UP (User Present — the user touched the device) and UV (User Verified — they completed biometric or PIN). The simulator now models both, and discoverable lookup so the relying party never has to name a credential first. Three buttons below show the standard pass, an RP that demands UV, and what happens when UV was not performed.',
+        'Real WebAuthn authData carries a flags byte. Two bits matter most: UP (User Present — the user touched the device) and UV (User Verified — they completed biometric or PIN). The simulator now models both, and discoverable lookup so the relying party never has to name a credential first. Three buttons below show the standard pass, an RP that demands UV when only UP was done, and an RP that demands UP when nobody touched the device.',
     }),
   );
 

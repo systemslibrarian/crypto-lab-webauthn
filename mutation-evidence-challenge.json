@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T00:38:12.547Z",
+  "recordedAt": "2026-12-28T17:46:47.556Z",
   "testFile": "src/challenge",
   "sourceSha256": "e0aa601856bb3304553e89a9f880aebe4e4341c942bcfe154e2e5fa04791658b",
-  "baselineArtifactSha256": "640f766f1608f664adec935bb339515dd75c115651e6a87581909dda339c12f1",
-  "restoredArtifactSha256": "640f766f1608f664adec935bb339515dd75c115651e6a87581909dda339c12f1",
+  "baselineArtifactSha256": "29e49d058743d744bfb2e8e86e30b603114ab74c9501f61b6833292e866a58d0",
+  "restoredArtifactSha256": "29e49d058743d744bfb2e8e86e30b603114ab74c9501f61b6833292e866a58d0",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "2c7dd2f5c2637e4ff7d5c7e435d64ee40a13e3d08ae6deefe60930060dd7badd",
+      "artifactSha256": "cf4e519f8a4fb41d771c05952a9dd28c61e6ed0ea5219efa8beb23c094bd836a",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/which-check.ts",
-      "artifactSha256": "26e3fb5ff20aaf3332b3f3bf7c673b597fa77c7cee4d21efc48a3cb77f7bad78",
+      "artifactSha256": "359af50cca68cc1b8c54969dd466cb73eec2df1028b08ec738e24ef0a99d9a45",
       "failedTest": "is won in fresh games by following the checks, and never by ignoring the count"
     },
     {
       "name": "a changed challenge is not written into the replay",
       "file": "src/challenge/which-check.ts",
-      "artifactSha256": "9afea9ad3721e0d00f295967024a52f20c398477abecfd30ac09f054392c9eb3",
+      "artifactSha256": "10da40c056a51829f3eff7d95d3a605dff5fc7e005fabd1d4ba1479e8299bfb5",
       "failedTest": "reproduces every list that was worked out by hand, with real signatures"
     },
     {
       "name": "the server compares with the origin of the attempt",
       "file": "src/challenge/which-check.ts",
-      "artifactSha256": "d7b2ee39e9807fcbebacef3824ae703e75d3197e24cc2f8d0ae2cd64566f323e",
+      "artifactSha256": "ee7a1310d8f8355dff29f9dc311ae75cd67be01be7b9056f54071cfa798948c9",
       "failedTest": "reproduces every list that was worked out by hand, with real signatures"
     },
     {
       "name": "the copy does not begin with a count of its own",
       "file": "src/challenge/which-check.ts",
-      "artifactSha256": "8bded67d43574e3b7cad1b91214f5b932b385a29687f71f81173608ff05e51c9",
+      "artifactSha256": "84938c5b58a89f24bd654e3c04d13af4324c8271c8187a7c03c2bcdb2025d465",
       "failedTest": "reproduces every list that was worked out by hand, with real signatures"
     }
   ],

@@ -148,7 +148,7 @@ export const PRODUCTION_GAPS: ProductionGap[] = [
     what:
       'Production WebAuthn supports username-less login. The authenticator looks up its credentials for the RP without the server naming them, and reports two flags in authData — Backup Eligibility and Backup State — that tell the RP whether the credential is a syncable passkey (iCloud Keychain, Google Password Manager) or a single-device key.',
     why:
-      'The simulator below adds a discoverable-credential lookup (Path B), but BE/BS flags require the real WebAuthn authData binary format, not the JSON shorthand this page uses.',
+      'The simulator above adds a discoverable-credential lookup (Path B), but BE/BS flags require the real WebAuthn authData binary format, not the JSON shorthand this page uses.',
     doRealLibraries:
       'SimpleWebAuthn, py_webauthn, webauthn4j all decode BE/BS for you.',
   },
@@ -184,7 +184,7 @@ export const PRODUCTION_GAPS: ProductionGap[] = [
     what:
       'The authData flags byte records whether the user actually touched the authenticator (UP) and whether biometric or PIN verification happened (UV). RPs that want multi-factor must require UV — without it, a credential alone is just possession.',
     why:
-      'The simulator below now models these (Path B): you can toggle "Require user verification" and watch the verifier reject an assertion that lacks UV. The real flags byte also carries AT and ED bits this model omits.',
+      'The simulator above now models these (Path B): press "RP demands UV — authenticator only did UP" and watch the verifier reject an assertion that lacks UV. The real flags byte also carries AT and ED bits this model omits.',
     doRealLibraries:
       'Every server library checks UP/UV. Production policy is almost always require: UV.',
   },

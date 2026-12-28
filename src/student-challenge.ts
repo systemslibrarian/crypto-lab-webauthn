@@ -6,7 +6,7 @@ import { createWhichCheckGame } from './challenge/which-check';
 export function mountWebauthnChallenge(panel: HTMLElement): void {
   mountScenarioPanel(panel, {
     lab: 'webauthn',
-    level: 'Beginner',
+    level: 'Intermediate',
     goal: 'Predict what happens to eight login attempts in a row, and which check stops each attack.',
     intro:
       'In the exhibit above, each attack ran alone and always met the same check. A real server sees many logins, one after the other, and what happened before changes what comes next. Here every game mixes normal logins with phishing, replays, a wrong relying party and a copied passkey. You write the rule that names the outcome of every attempt, and then the lab signs and checks them all with real signatures.',

@@ -25,7 +25,7 @@ Below the simulator, **Try it with a real passkey** calls the actual `navigator.
 
 ## Challenge: Which Check Stops It?
 
-The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-webauthn/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-webauthn/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
 
 | The program receives | It must return |
 | --- | --- |

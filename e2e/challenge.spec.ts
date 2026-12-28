@@ -9,7 +9,7 @@ const program = (path: string): string =>
 
 const LAB = {
   kind: 'Predict',
-  level: 'Beginner',
+  level: 'Intermediate',
   kit: 'webauthn-python-kit.zip',
   reading: '#further-reading',
   readingItems: 8,
